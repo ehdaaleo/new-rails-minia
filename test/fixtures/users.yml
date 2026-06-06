@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  dob: 2000-01-01
+  email: one@example.com
+  phone_number: MyString
+  address: MyString
+
+two:
+  name: MyString
+  dob: 2000-01-02
+  email: two@example.com
+  phone_number: MyString
+  address: MyString
