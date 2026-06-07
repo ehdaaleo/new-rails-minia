@@ -1,9 +1,26 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+users = [
+  { name: "Ehdaa", email: "ehdaa@example.com" },
+  { name: "Mona", email: "mona@example.com" }
+].map do |attributes|
+  User.find_or_create_by!(email: attributes[:email]) do |user|
+    user.name = attributes[:name]
+  end
+end
+
+editors = [
+  { name: "Ali", email: "ali.editor@example.com" },
+  { name: "Sara", email: "sara.editor@example.com" }
+].map do |attributes|
+  Editor.find_or_create_by!(email: attributes[:email]) do |editor|
+    editor.name = attributes[:name]
+  end
+end
+
+post = Post.find_or_create_by!(title: "Lab Four MVC") do |new_post|
+  new_post.content = "A seeded post that belongs to a creator and can have many editors."
+  new_post.creator = users.first
+end
+
+editors.each do |editor|
+  PostEditor.find_or_create_by!(post: post, editor: editor)
+end
